@@ -1,4 +1,5 @@
 import { useRef, type KeyboardEvent } from 'react'
+import { Link } from 'react-router'
 import { cn } from './cn'
 
 export type SegmentedTabItem<T extends string> = {
@@ -33,14 +34,14 @@ export function SegmentedTabs<T extends string>({ items, value, onChange, label,
         {items.map((item) => {
           const selected = item.value === value
           return (
-            <a
+            <Link
               key={item.value}
-              href={item.href}
+              to={item.href ?? '#'}
               aria-current={selected ? 'page' : undefined}
               className={cn(itemClass, selected ? selectedClass : idleClass)}
             >
               {item.label}
-            </a>
+            </Link>
           )
         })}
       </nav>

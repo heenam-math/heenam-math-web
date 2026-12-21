@@ -1,4 +1,5 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from 'react'
+import { Link } from 'react-router'
 import { cn } from './cn'
 
 export type ButtonVariant = 'primary' | 'accent' | 'outline' | 'quiet' | 'goldOutline' | 'danger'
@@ -13,11 +14,16 @@ type CommonProps = {
   pill?: boolean
 }
 
-type ButtonAsButton = CommonProps & ButtonHTMLAttributes<HTMLButtonElement> & { href?: undefined }
-/** href가 있으면 링크(<a>)로 그린다. 이동은 링크, 동작 실행은 버튼. */
-type ButtonAsLink = CommonProps & AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }
+type ButtonAsButton = CommonProps &
+  ButtonHTMLAttributes<HTMLButtonElement> & { href?: undefined; to?: undefined }
+/** 앱 안의 다른 화면으로 이동: to (react-router 링크) */
+type ButtonAsRouterLink = CommonProps &
+  AnchorHTMLAttributes<HTMLAnchorElement> & { to: string; href?: undefined }
+/** 외부 사이트로 이동: href (<a>) */
+type ButtonAsLink = CommonProps & AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; to?: undefined }
 
-export type ButtonProps = ButtonAsButton | ButtonAsLink
+/** 이동은 링크(to/href), 동작 실행은 버튼. */
+export type ButtonProps = ButtonAsButton | ButtonAsRouterLink | ButtonAsLink
 
 const variantClass: Record<ButtonVariant, string> = {
   primary: 'bg-teal-800 text-surface border-teal-800',
@@ -41,6 +47,11 @@ export function Button(props: ButtonProps) {
     'disabled:bg-gold-100 disabled:border-gold-100 disabled:text-warning disabled:cursor-not-allowed',
     className,
   )
+
+  if (rest.to !== undefined) {
+    const { to, ...linkRest } = rest as ButtonAsRouterLink
+    return <Link to={to} {...linkRest} className={classes} />
+  }
 
   if (rest.href !== undefined) {
     return <a {...(rest as AnchorHTMLAttributes<HTMLAnchorElement>)} className={classes} />
