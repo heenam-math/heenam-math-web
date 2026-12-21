@@ -12,6 +12,7 @@ export { findEmptyVariables, parseTemplate, type TemplateSegment, type TemplateV
 export { Note, type NoteProps } from './Note'
 export { SectionHeading, type SectionHeadingProps } from './SectionHeading'
 export { SegmentedTabs, type SegmentedTabItem, type SegmentedTabsProps } from './SegmentedTabs'
+export { SiteHeader } from './SiteHeader'
 export { StatusBadge, type StatusBadgeProps, type StatusBadgeVariant } from './StatusBadge'
 export { StudentTabs, type StudentTabKey, type StudentTabsProps } from './StudentTabs'
 export { NotFoundPage } from './NotFoundPage'

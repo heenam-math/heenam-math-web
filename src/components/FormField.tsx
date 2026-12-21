@@ -1,4 +1,4 @@
-import { useId, type InputHTMLAttributes, type ReactNode } from 'react'
+import { useId, type ComponentProps, type ReactNode } from 'react'
 import { cn } from './cn'
 import { FormFieldContext, useFormField } from './formFieldContext'
 
@@ -38,7 +38,7 @@ export function FormField({ label, help, error, children, className }: FormField
   )
 }
 
-export type InputProps = InputHTMLAttributes<HTMLInputElement> & {
+export type InputProps = ComponentProps<'input'> & {
   /** FormField 밖에서 오류 상태를 직접 지정할 때 */
   invalid?: boolean
 }
