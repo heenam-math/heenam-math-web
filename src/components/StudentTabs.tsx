@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router'
 import { cn } from './cn'
+import { ExternalLink } from './ExternalLink'
 
 const STUDENT_TAB_ITEMS = [
   { key: 'home', label: '홈' },
@@ -44,15 +45,9 @@ export function StudentTabs({ hrefs, showScores = false, kakaoUrl, className }: 
         </NavLink>
       ))}
       {kakaoUrl && (
-        <a
-          href={kakaoUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="px-[18px] py-3 font-bold text-gold-500 no-underline"
-        >
-          질문하기 (카카오톡) <span aria-hidden="true">↗</span>
-          <span className="sr-only">(새 창)</span>
-        </a>
+        <ExternalLink href={kakaoUrl} className="px-[18px] py-3 font-bold text-gold-500 no-underline">
+          질문하기 (카카오톡)
+        </ExternalLink>
       )}
     </nav>
   )

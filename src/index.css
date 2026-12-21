@@ -114,6 +114,9 @@
     line-height: var(--text-body--line-height);
     color: var(--color-ink);
     background-color: var(--color-surface);
+    /* 한글이 단어 중간에서 줄바꿈되지 않도록 */
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
 
   /* 키보드 포커스: gold-500 2px 테두리 */

@@ -1,5 +1,6 @@
 import { Link, Outlet } from 'react-router'
 import { StudentTabs } from '../../components'
+import { siteLinks } from '../../features/settings/siteLinks'
 import { paths } from '../paths'
 
 /** 수강생 화면: 청록 헤더 + StudentTabs, 바탕은 surface-muted. */
@@ -19,9 +20,10 @@ export function StudentLayout() {
             </Link>
           </div>
         </div>
-        {/* TODO(사이트 설정): 카카오톡 채널 주소(ADM-09)와 학생 성적 공개 여부를 설정 값으로 연결 */}
+        {/* TODO(사이트 설정): 학생 성적 공개 여부(showScores)를 설정 값으로 연결 */}
         <StudentTabs
           className="px-10"
+          kakaoUrl={siteLinks.kakaoChannel || undefined}
           hrefs={{
             home: paths.student.home,
             homework: paths.student.homework,
